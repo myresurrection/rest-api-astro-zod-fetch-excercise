@@ -1,0 +1,58 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { ProductsSchema } from "../types/index";
+
+const url = "https://fakestoreapi.com/products";
+const response = await fetch(url);
+const data = await response.json();
+const products = ProductsSchema.parse(data);
+---
+
+<Layout>
+  <h1
+    class="text-4xl md:text-6xl font-bold text-center mt-8 text-emerald-600 drop-shadow-lg"
+  >
+    Tienda de Productos
+  </h1>
+
+  <section class="mt-10 px-4 md:px-8">
+    <h2 class="text-2xl font-semibold mb-6 text-center">Ofertas del mes</h2>
+
+    <!-- Contenedor flex -->
+    <div class="flex flex-wrap gap-6 justify-center">
+      {
+        products.map((product) => (
+          <article class="bg-white rounded-xl shadow-md overflow-hidden flex flex-col w-full sm:w-[calc(50%-1.5rem)] lg:w-[calc(25%-1.5rem)] max-w-sm">
+            <a href={`/products/${product.id}`} class="flex flex-col flex-1">
+              <div class="flex justify-center items-center bg-gray-50 p-4">
+                <img
+                  src={product.image}
+                  alt={product.title}
+                  loading="lazy"
+                  class="h-40 object-contain"
+                />
+              </div>
+              <div class="p-4 flex flex-col flex-1">
+                <h3 class="text-base font-semibold mb-2 line-clamp-2">
+                  {product.title}
+                </h3>
+              </div>
+            </a>
+            <p class="text-sm text-gray-600 mb-3 line-clamp-3">
+              {product.description}
+            </p>
+
+            <div class="mt-auto flex items-center justify-between">
+              <span class="text-lg font-bold text-emerald-600">
+                ${product.price}
+              </span>
+              <span class="text-xs bg-gray-100 text-gray-700 px-2 py-1 rounded-full">
+                {product.category}
+              </span>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+</Layout>
